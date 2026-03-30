@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saturn Cheetah — Built for the Bold</title>
+<meta name="description" content="Saturn Cheetah — Premium streetwear engineered for those who move different. Limited drops. Relentless quality.">
+<meta property="og:title" content="Saturn Cheetah — Built for the Bold">
+<meta property="og:description" content="Premium streetwear. Limited drops. No compromises.">
+<meta property="og:type" content="website">
+
+<!-- Schema Markup -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ClothingStore",
+  "name": "Saturn Cheetah",
+  "description": "Premium streetwear brand with limited drops",
+  "url": "https://saturncheeth.com",
+  "sameAs": ["https://instagram.com/saturncheeth"]
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js"></script>
+
+<style>
+/* ===========================
+   CSS VARIABLES & RESET
+=========================== */
+:root {
+  --black: #000000;
+  --off-black: #0a0a0a;
+  --dark: #111111;
+  --card-bg: #141414;
+  --border: #222222;
+  --white: #ffffff;
+  --off-white: #f0ede8;
+  --accent: #C8FF00;
+  --accent-dim: rgba(200, 255, 0, 0.12);
+  --accent-glow: rgba(200, 255, 0, 0.4);
+  --gray-1: #888888;
+  --gray-2: #555555;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+  --transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  cursor: none;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { border: none; background: none; cursor: none; font-family: inherit; }
+
+/* ===========================
+   CUSTOM CURSOR
+=========================== */
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor.hovered { width: 20px; height: 20px; }
+
+/* ===========================
+   NAV
+=========================== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 24px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background var(--transition), padding var(--transition);
+}
+nav.scrolled {
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(20px);
+  padding: 16px 48px;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+  color: var(--white);
+}
+.nav-logo span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-1);
+  transition: color var(--transition-fast);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.nav-cart {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+  padding: 8px 20px;
+  border: 1px solid var(--border);
+  transition: all var(--transition-fast);
+  position: relative;
+}
+.nav-cart:hover { border-color: var(--accent); color: var(--accent); }
+.cart-count {
+  position: absolute;
+  top: -6px; right: -6px;
+  width: 18px; height: 18px;
+  background: var(--accent);
+  color: var(--black);
+  border-radius: 50%;
+  font-size: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ===========================
+   HERO
+=========================== */
+#hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 48px 80px;
+  overflow: hidden;
+  background: var(--black);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  filter: grayscale(30%) contrast(1.1);
+  transform: scale(1.05);
+  transition: opacity 1.5s ease, transform 8s ease;
+}
+.hero-bg-image.loaded { opacity: 0.55; transform: scale(1); }
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.3) 0%,
+    rgba(0,0,0,0.1) 40%,
+    rgba(0,0,0,0.7) 75%,
+    rgba(0,0,0,0.95) 100%
+  );
+  z-index: 1;
+}
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 11vw, 160px);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  margin-bottom: 28px;
+  opacity: 0;
+}
+.hero-headline .accent-word { color: var(--accent); }
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 300;
+  color: var(--off-white);
+  max-width: 480px;
+  margin-bottom: 48px;
+  opacity: 0;
+  line-height: 1.7;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  opacity: 0;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--accent);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.15);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+.btn-primary:hover::after { transform: translateX(0); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px var(--accent-glow); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-1);
+  transition: color var(--transition-fast);
+}
+.btn-secondary:hover { color: var(--white); }
+.btn-arrow { transition: transform var(--transition-fast); }
+.btn-secondary:hover .btn-arrow { transform: translateX(4px); }
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  right: 48px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+}
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-text {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray-2);
+  writing-mode: vertical-rl;
+}
+
+/* ===========================
+   TICKER
+=========================== */
+.ticker-wrap {
+  background: var(--accent);
+  padding: 14px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+}
+.ticker-track {
+  display: flex;
+  gap: 0;
+  animation: ticker 25s linear infinite;
+  white-space: nowrap;
+}
+.ticker-item {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--black);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.ticker-item::after {
+  content: '◆';
+  opacity: 0.5;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===========================
+   SECTION COMMONS
+=========================== */
+section { position: relative; }
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--accent);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6vw, 80px);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: var(--white);
+}
+.reveal { opacity: 0; transform: translateY(40px); }
+
+/* ===========================
+   FEATURED DROP
+=========================== */
+#drop {
+  padding: 120px 48px;
+  background: var(--off-black);
+}
+.drop-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 72px;
+}
+.drop-meta {
+  text-align: right;
+}
+.drop-countdown {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--gray-1);
+  margin-bottom: 8px;
+}
+.countdown-timer {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2px;
+}
+.product-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card-bg);
+  aspect-ratio: 3/4;
+  cursor: none;
+}
+.product-card:first-child { aspect-ratio: 3/5; }
+.product-img-wrap {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: grayscale(20%);
+}
+.product-card:hover .product-img {
+  transform: scale(1.06);
+  filter: grayscale(0%);
+}
+.product-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+  transition: opacity var(--transition);
+}
+.product-card:hover .product-overlay { opacity: 1.2; }
+.product-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 28px;
+  transform: translateY(0);
+  transition: transform var(--transition);
+}
+.product-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.product-name {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.5vw, 32px);
+  letter-spacing: 0.05em;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1;
+}
+.product-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.product-price {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--white);
+}
+.stock-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--accent);
+  padding: 4px 10px;
+}
+.btn-add-cart {
+  width: 100%;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 14px;
+  transition: all var(--transition-fast);
+  transform: translateY(8px);
+  opacity: 0;
+}
+.product-card:hover .btn-add-cart {
+  transform: translateY(0);
+  opacity: 1;
+}
+.btn-add-cart:hover {
+  background: var(--accent);
+}
+
+/* ===========================
+   BRAND STORY
+=========================== */
+#story {
+  padding: 160px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  background: var(--black);
+}
+.story-visual {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+.story-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(40%) contrast(1.1);
+  transition: filter var(--transition);
+}
+.story-visual:hover .story-img { filter: grayscale(0%) contrast(1); }
+.story-accent-line {
+  position: absolute;
+  left: -24px; top: 40px; bottom: 40px;
+  width: 3px;
+  background: var(--accent);
+}
+.story-text .section-label { margin-bottom: 24px; }
+.story-title {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 6vw, 80px);
+  line-height: 0.93;
+  margin-bottom: 36px;
+  color: var(--white);
+}
+.story-body {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--gray-1);
+  margin-bottom: 24px;
+  max-width: 440px;
+}
+.story-body strong { color: var(--off-white); font-weight: 400; }
+.story-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.stat-item {}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray-2);
+}
+
+/* ===========================
+   LIFESTYLE SECTION
+=========================== */
+#lifestyle {
+  padding: 80px 0;
+  background: var(--dark);
+  overflow: hidden;
+}
+.lifestyle-header {
+  padding: 0 48px;
+  margin-bottom: 56px;
+}
+.lifestyle-scroll {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 0 48px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+.lifestyle-scroll:active { cursor: grabbing; }
+.lifestyle-scroll::-webkit-scrollbar { display: none; }
+.lifestyle-card {
+  flex-shrink: 0;
+  width: 380px;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  position: relative;
+  background: var(--card-bg);
+}
+.lifestyle-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  filter: grayscale(30%);
+}
+.lifestyle-card:hover img { transform: scale(1.04); filter: grayscale(0%); }
+.lifestyle-card-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: rgba(0,0,0,0.7);
+  padding: 6px 12px;
+  backdrop-filter: blur(8px);
+}
+
+/* ===========================
+   SOCIAL PROOF
+=========================== */
+#proof {
+  padding: 120px 48px;
+  background: var(--off-black);
+}
+.proof-header { margin-bottom: 72px; }
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.review-card {
+  background: var(--card-bg);
+  padding: 36px;
+  transition: background var(--transition-fast);
+}
+.review-card:hover { background: #1a1a1a; }
+.review-stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.star {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+.review-text {
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--off-white);
+  margin-bottom: 28px;
+  font-style: italic;
+}
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.review-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--border);
+  flex-shrink: 0;
+}
+.review-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.review-name {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.review-handle {
+  font-size: 0.78rem;
+  color: var(--gray-2);
+}
+
+/* ===========================
+   TRUST BAR
+=========================== */
+#trust {
+  padding: 72px 48px;
+  background: var(--black);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.trust-item {
+  padding: 40px 32px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+  transition: background var(--transition-fast);
+}
+.trust-item:last-child { border-right: none; }
+.trust-item:hover { background: var(--card-bg); }
+.trust-icon {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+  display: block;
+}
+.trust-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.trust-desc {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--gray-2);
+  line-height: 1.6;
+}
+
+/* ===========================
+   NEWSLETTER
+=========================== */
+#newsletter {
+  padding: 140px 48px;
+  background: var(--dark);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.newsletter-bg-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 22vw;
+  color: rgba(200, 255, 0, 0.025);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+.newsletter-content { position: relative; z-index: 1; }
+.newsletter-label { justify-content: center; margin-bottom: 24px; }
+.newsletter-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.93;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+.newsletter-sub {
+  font-size: 1rem;
+  color: var(--gray-1);
+  font-weight: 300;
+  max-width: 400px;
+  margin: 0 auto 48px;
+}
+.newsletter-form {
+  display: flex;
+  gap: 0;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.newsletter-input {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-right: none;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 16px 20px;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+.newsletter-input::placeholder { color: var(--gray-2); }
+.newsletter-input:focus { border-color: var(--accent); }
+.newsletter-btn {
+  background: var(--accent);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 16px 28px;
+  cursor: none;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+.newsletter-btn:hover { background: var(--white); }
+.newsletter-disclaimer {
+  font-size: 0.78rem;
+  color: var(--gray-2);
+  margin-top: 16px;
+  font-style: italic;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+  background: var(--black);
+  border-top: 1px solid var(--border);
+  padding: 72px 48px 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 72px;
+}
+.footer-brand {}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+  display: block;
+}
+.footer-logo span { color: var(--accent); }
+.footer-tagline {
+  font-size: 0.88rem;
+  color: var(--gray-2);
+  font-weight: 300;
+  max-width: 240px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+.social-links {
+  display: flex;
+  gap: 16px;
+}
+.social-link {
+  width: 40px; height: 40px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--gray-1);
+  transition: all var(--transition-fast);
+}
+.social-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.footer-col-title {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer-links a {
+  font-size: 0.88rem;
+  color: var(--gray-2);
+  font-weight: 300;
+  transition: color var(--transition-fast);
+}
+.footer-links a:hover { color: var(--white); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--gray-2);
+}
+.footer-copy span { color: var(--accent); }
+.payment-icons {
+  display: flex;
+  gap: 10px;
+}
+.payment-icon {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--gray-2);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+}
+
+/* ===========================
+   STICKY CART BAR (MOBILE)
+=========================== */
+.sticky-cart-bar {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 200;
+  background: var(--accent);
+  padding: 16px 24px;
+  align-items: center;
+  justify-content: space-between;
+  transform: translateY(100%);
+  transition: transform var(--transition);
+}
+.sticky-cart-bar.visible { transform: translateY(0); }
+.sticky-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sticky-product-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--black);
+  letter-spacing: 0.05em;
+}
+.sticky-product-price {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(0,0,0,0.6);
+}
+.sticky-cart-btn {
+  background: var(--black);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+}
+
+/* ===========================
+   PRODUCT QUICK VIEW MODAL
+=========================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+  backdrop-filter: blur(10px);
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal {
+  background: var(--dark);
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transform: translateY(30px) scale(0.97);
+  transition: transform var(--transition);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+.modal-image {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+}
+.modal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.modal-content {
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+}
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  color: var(--gray-1);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  transition: all var(--transition-fast);
+  z-index: 10;
+}
+.modal-close:hover { border-color: var(--accent); color: var(--accent); }
+.modal-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.modal-name {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.modal-price {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+.modal-desc {
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--gray-1);
+  margin-bottom: 32px;
+}
+.size-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-1);
+  margin-bottom: 14px;
+}
+.size-grid {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.size-btn {
+  width: 48px; height: 48px;
+  border: 1px solid var(--border);
+  color: var(--gray-1);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  transition: all var(--transition-fast);
+}
+.size-btn:hover, .size-btn.selected {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+.modal-add-btn {
+  width: 100%;
+  background: var(--accent);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 18px;
+  cursor: none;
+  transition: all var(--transition-fast);
+  margin-top: auto;
+}
+.modal-add-btn:hover { background: var(--white); }
+.stock-warning {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: #ff6b35;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stock-warning::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: #ff6b35;
+  border-radius: 50%;
+  animation: pulse 1.5s ease infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ===========================
+   HERO PLACEHOLDER IMAGES
+=========================== */
+.placeholder-hero {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 8rem;
+  color: rgba(200,255,0,0.05);
+  letter-spacing: 0.1em;
+}
+.placeholder-product {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: rgba(200,255,0,0.06);
+  letter-spacing: 0.1em;
+}
+.ph-1 { background: linear-gradient(160deg, #0d0d0d 0%, #1f1f1f 100%); }
+.ph-2 { background: linear-gradient(160deg, #111 0%, #0d160d 100%); }
+.ph-3 { background: linear-gradient(160deg, #0d0d0d 0%, #1a1008 100%); }
+.ph-4 { background: linear-gradient(160deg, #0a0a12 0%, #111 100%); }
+.ph-5 { background: linear-gradient(160deg, #101010 0%, #1a1a12 100%); }
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 1024px) {
+  nav { padding: 20px 28px; }
+  nav.scrolled { padding: 14px 28px; }
+  .nav-links { display: none; }
+  #hero { padding: 0 28px 60px; }
+  #drop { padding: 80px 28px; }
+  .products-grid { grid-template-columns: 1fr 1fr; }
+  .products-grid .product-card:first-child { grid-column: 1/-1; aspect-ratio: 16/9; }
+  #story { grid-template-columns: 1fr; padding: 80px 28px; }
+  .story-accent-line { display: none; }
+  .story-visual { max-height: 500px; }
+  #proof { padding: 80px 28px; }
+  .reviews-grid { grid-template-columns: 1fr; gap: 2px; }
+  .trust-grid { grid-template-columns: repeat(2, 1fr); }
+  .trust-item { border-right: none; border-bottom: 1px solid var(--border); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  #newsletter { padding: 80px 28px; }
+  footer { padding: 60px 28px 32px; }
+  .modal { grid-template-columns: 1fr; max-width: 480px; }
+  .modal-image { aspect-ratio: 4/3; }
+}
+
+@media (max-width: 768px) {
+  html { cursor: auto; }
+  .cursor, .cursor-follower { display: none; }
+  button { cursor: pointer; }
+  a { cursor: pointer; }
+  #hero { padding: 0 20px 60px; }
+  .hero-headline { font-size: clamp(56px, 16vw, 80px); }
+  #drop { padding: 64px 20px; }
+  .drop-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .drop-meta { text-align: left; }
+  .products-grid { grid-template-columns: 1fr; }
+  .products-grid .product-card:first-child { aspect-ratio: 3/4; }
+  .lifestyle-card { width: 280px; }
+  .sticky-cart-bar { display: flex; }
+  .trust-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-input { border-right: 1px solid var(--border); border-bottom: none; }
+  nav { padding: 16px 20px; }
+  #story { padding: 64px 20px; }
+  #proof, #trust, #newsletter { padding: 64px 20px; }
+  footer { padding: 48px 20px 32px; }
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+  .story-stats { flex-direction: column; gap: 28px; }
+  .social-proof-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">SATURN<span>◆</span>CHEETAH</a>
+  <ul class="nav-links">
+    <li><a href="#drop">Collections</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#lifestyle">Lookbook</a></li>
+    <li><a href="#proof">Reviews</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cart" id="navCart">
+      Cart
+      <span class="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+  <svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;">
+    <defs>
+      <radialGradient id="hg1" cx="60%" cy="30%" r="60%">
+        <stop offset="0%" stop-color="#1a1a0a"/>
+        <stop offset="100%" stop-color="#000000"/>
+      </radialGradient>
+      <radialGradient id="spotlight" cx="58%" cy="20%" r="50%">
+        <stop offset="0%" stop-color="rgba(200,255,0,0.07)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+      <filter id="blur1"><feGaussianBlur stdDeviation="18"/></filter>
+      <filter id="blur2"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>
+    <!-- Background -->
+    <rect width="1440" height="900" fill="url(#hg1)"/>
+    <rect width="1440" height="900" fill="url(#spotlight)"/>
+    <!-- Grid lines subtle -->
+    <line x1="480" y1="0" x2="480" y2="900" stroke="rgba(200,255,0,0.03)" stroke-width="1"/>
+    <line x1="960" y1="0" x2="960" y2="900" stroke="rgba(200,255,0,0.03)" stroke-width="1"/>
+    <line x1="0" y1="300" x2="1440" y2="300" stroke="rgba(200,255,0,0.03)" stroke-width="1"/>
+    <line x1="0" y1="600" x2="1440" y2="600" stroke="rgba(200,255,0,0.03)" stroke-width="1"/>
+    <!-- Glow blob behind figure -->
+    <ellipse cx="820" cy="500" rx="200" ry="320" fill="rgba(200,255,0,0.04)" filter="url(#blur1)"/>
+    <!-- Figure — stylized model silhouette -->
+    <!-- Legs -->
+    <rect x="765" y="620" width="44" height="220" rx="6" fill="#111"/>
+    <rect x="825" y="620" width="44" height="220" rx="6" fill="#0e0e0e"/>
+    <!-- Cargo pockets on pants -->
+    <rect x="756" y="660" width="28" height="40" rx="3" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1"/>
+    <rect x="850" y="660" width="28" height="40" rx="3" fill="#161616" stroke="#2a2a2a" stroke-width="1"/>
+    <!-- Torso / Oversized tee -->
+    <path d="M720 360 Q720 330 760 320 L780 310 L840 310 L860 320 Q900 330 900 360 L910 620 L730 620 Z" fill="#161616"/>
+    <!-- Tee texture stripes subtle -->
+    <line x1="730" y1="400" x2="910" y2="400" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+    <line x1="730" y1="440" x2="910" y2="440" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+    <line x1="730" y1="480" x2="910" y2="480" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+    <!-- SC logo on chest -->
+    <text x="800" y="470" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="22" fill="rgba(200,255,0,0.55)" letter-spacing="3">SC◆</text>
+    <!-- Left sleeve -->
+    <path d="M720 360 Q690 370 680 420 L700 430 Q710 400 730 390 L730 360Z" fill="#141414"/>
+    <!-- Right sleeve -->
+    <path d="M900 360 Q930 370 940 420 L920 430 Q910 400 890 390 L890 360Z" fill="#131313"/>
+    <!-- Neck / head base -->
+    <rect x="793" y="255" width="34" height="60" rx="10" fill="#c8a882"/>
+    <!-- Head -->
+    <ellipse cx="810" cy="225" rx="42" ry="50" fill="#c8a882"/>
+    <!-- Hair - fade cut -->
+    <ellipse cx="810" cy="190" rx="40" ry="30" fill="#1a1005"/>
+    <rect x="770" y="185" width="80" height="22" rx="8" fill="#1a1005"/>
+    <!-- Face shadow -->
+    <ellipse cx="810" cy="230" rx="30" ry="35" fill="rgba(0,0,0,0.2)"/>
+    <!-- Eyes -->
+    <ellipse cx="797" cy="220" rx="5" ry="4" fill="#1a1005"/>
+    <ellipse cx="823" cy="220" rx="5" ry="4" fill="#1a1005"/>
+    <!-- Jaw line -->
+    <path d="M778 240 Q810 268 842 240" stroke="rgba(0,0,0,0.15)" stroke-width="2" fill="none"/>
+    <!-- Hands -->
+    <ellipse cx="685" cy="435" rx="14" ry="16" fill="#c8a882"/>
+    <ellipse cx="935" cy="435" rx="14" ry="16" fill="#b89870"/>
+    <!-- Shoes -->
+    <path d="M760 835 Q740 840 730 838 Q720 836 722 828 L765 825 Z" fill="#1a1a1a"/>
+    <path d="M860 835 Q880 840 890 838 Q900 836 898 828 L855 825 Z" fill="#222"/>
+    <!-- Accent line on shoe -->
+    <line x1="730" y1="832" x2="762" y2="827" stroke="rgba(200,255,0,0.6)" stroke-width="2"/>
+    <line x1="898" y1="832" x2="866" y2="827" stroke="rgba(200,255,0,0.6)" stroke-width="2"/>
+    <!-- Background architectural element -->
+    <line x1="500" y1="0" x2="500" y2="900" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+    <rect x="1050" y="100" width="2" height="700" fill="rgba(200,255,0,0.06)"/>
+    <rect x="1100" y="200" width="1" height="500" fill="rgba(200,255,0,0.04)"/>
+    <!-- Saturn rings decorative -->
+    <ellipse cx="1200" cy="750" rx="180" ry="40" fill="none" stroke="rgba(200,255,0,0.06)" stroke-width="1.5"/>
+    <ellipse cx="1200" cy="750" rx="140" ry="30" fill="none" stroke="rgba(200,255,0,0.04)" stroke-width="1"/>
+    <ellipse cx="1200" cy="750" rx="60" ry="14" fill="rgba(200,255,0,0.04)"/>
+    <!-- Cheetah spot pattern ambient -->
+    <ellipse cx="200" cy="150" rx="12" ry="8" fill="rgba(200,255,0,0.04)" transform="rotate(-20 200 150)"/>
+    <ellipse cx="250" cy="200" rx="8" ry="5" fill="rgba(200,255,0,0.03)" transform="rotate(10 250 200)"/>
+    <ellipse cx="170" cy="250" rx="10" ry="6" fill="rgba(200,255,0,0.03)" transform="rotate(-10 170 250)"/>
+    <ellipse cx="300" cy="130" rx="7" ry="4" fill="rgba(200,255,0,0.025)"/>
+  </svg>
+    <div class="hero-overlay"></div>
+    <div class="hero-noise"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">SS '25 Limited Drop — 47 Units Remaining</p>
+    <h1 class="hero-headline">
+      WEAR THE<br><span class="accent-word">HUNT.</span>
+    </h1>
+    <p class="hero-sub">Premium streetwear engineered for those who move different. No reruns. No replicas. Just the hunt.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal('SC-001')">
+        Shop Now
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M10 1L15 6L10 11M0 6H15" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <a href="#story" class="btn-secondary">
+        Our Story
+        <svg class="btn-arrow" width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M10 1L15 6L10 11M0 6H15" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator" id="scrollIndicator">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Free Shipping on Orders Over ₹2,999</span>
+    <span class="ticker-item">Limited Drop Every Friday</span>
+    <span class="ticker-item">Premium Quality. Zero Compromise</span>
+    <span class="ticker-item">Easy Returns Within 7 Days</span>
+    <span class="ticker-item">SS '25 Drop Live Now</span>
+    <span class="ticker-item">Free Shipping on Orders Over ₹2,999</span>
+    <span class="ticker-item">Limited Drop Every Friday</span>
+    <span class="ticker-item">Premium Quality. Zero Compromise</span>
+    <span class="ticker-item">Easy Returns Within 7 Days</span>
+    <span class="ticker-item">SS '25 Drop Live Now</span>
+  </div>
+</div>
+
+<!-- FEATURED COLLECTION -->
+<section id="drop">
+  <div class="drop-header reveal">
+    <div>
+      <p class="section-label">New Arrival</p>
+      <h2 class="section-title">SS '25 DROP<br>ZERO ONE</h2>
+    </div>
+    <div class="drop-meta">
+      <p class="drop-countdown">Drop closes in</p>
+      <div class="countdown-timer" id="countdown">23:47:12</div>
+    </div>
+  </div>
+  <div class="products-grid">
+    <!-- Product 1 — Large Feature -->
+    <div class="product-card reveal" data-pid="SC-001">
+      <div class="product-img-wrap">
+        <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;">
+          <defs>
+            <radialGradient id="pg1" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#1c1c10"/>
+              <stop offset="100%" stop-color="#050505"/>
+            </radialGradient>
+            <filter id="pf1"><feGaussianBlur stdDeviation="8"/></filter>
+          </defs>
+          <rect width="600" height="800" fill="url(#pg1)"/>
+          <!-- Glow -->
+          <ellipse cx="300" cy="350" rx="180" ry="200" fill="rgba(200,255,0,0.05)" filter="url(#pf1)"/>
+          <!-- Tshirt flat lay -->
+          <path d="M150 180 Q150 150 190 140 L230 130 Q265 120 300 120 Q335 120 370 130 L410 140 Q450 150 450 180 L460 580 L140 580 Z" fill="#111111"/>
+          <!-- Left sleeve -->
+          <path d="M190 140 Q140 155 120 210 L150 225 Q165 185 195 175 L210 165 Z" fill="#0e0e0e"/>
+          <!-- Right sleeve -->
+          <path d="M410 140 Q460 155 480 210 L450 225 Q435 185 405 175 L390 165 Z" fill="#0e0e0e"/>
+          <!-- Collar rib -->
+          <path d="M255 120 Q300 108 345 120 Q335 145 300 148 Q265 145 255 120Z" fill="#1a1a1a"/>
+          <!-- Subtle texture lines -->
+          <line x1="145" y1="250" x2="455" y2="250" stroke="rgba(255,255,255,0.018)" stroke-width="1"/>
+          <line x1="145" y1="300" x2="455" y2="300" stroke="rgba(255,255,255,0.018)" stroke-width="1"/>
+          <line x1="145" y1="350" x2="455" y2="350" stroke="rgba(255,255,255,0.018)" stroke-width="1"/>
+          <line x1="145" y1="400" x2="455" y2="400" stroke="rgba(255,255,255,0.018)" stroke-width="1"/>
+          <!-- Big SC chest graphic -->
+          <text x="300" y="310" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="90" fill="rgba(200,255,0,0.9)" letter-spacing="4" opacity="0.85">SC</text>
+          <!-- Subtext under SC -->
+          <text x="300" y="340" text-anchor="middle" font-family="'Space Mono', monospace" font-size="9" fill="rgba(200,255,0,0.5)" letter-spacing="6">SATURN CHEETAH</text>
+          <!-- Bottom hem detail -->
+          <line x1="140" y1="575" x2="460" y2="575" stroke="rgba(200,255,0,0.15)" stroke-width="1.5"/>
+          <!-- Hang tag -->
+          <rect x="268" y="555" width="64" height="36" rx="3" fill="#1a1a1a" stroke="rgba(200,255,0,0.3)" stroke-width="1"/>
+          <line x1="300" y1="540" x2="300" y2="555" stroke="rgba(200,255,0,0.3)" stroke-width="1"/>
+          <text x="300" y="568" text-anchor="middle" font-family="'Space Mono', monospace" font-size="6" fill="rgba(200,255,0,0.7)" letter-spacing="2">SS'25</text>
+          <text x="300" y="581" text-anchor="middle" font-family="'Space Mono', monospace" font-size="5" fill="rgba(255,255,255,0.3)" letter-spacing="1">LIMITED</text>
+          <!-- Background cheetah spots -->
+          <ellipse cx="80" cy="700" rx="18" ry="12" fill="rgba(200,255,0,0.04)" transform="rotate(-15 80 700)"/>
+          <ellipse cx="130" cy="730" rx="12" ry="8" fill="rgba(200,255,0,0.03)" transform="rotate(10 130 730)"/>
+          <ellipse cx="500" cy="680" rx="16" ry="10" fill="rgba(200,255,0,0.04)" transform="rotate(20 500 680)"/>
+          <ellipse cx="540" cy="720" rx="10" ry="6" fill="rgba(200,255,0,0.03)" transform="rotate(-5 540 720)"/>
+          <!-- Price watermark bottom right -->
+          <text x="550" y="780" text-anchor="end" font-family="'Bebas Neue', sans-serif" font-size="14" fill="rgba(200,255,0,0.2)" letter-spacing="2">₹2,499</text>
+        </svg>
+      </div>
+      <div class="product-overlay"></div>
+      <div class="product-info">
+        <p class="product-tag">Feature Drop</p>
+        <h3 class="product-name">PHANTOM<br>OVERSIZED TEE</h3>
+        <div class="product-price-row">
+          <span class="product-price">₹2,499</span>
+          <span class="stock-badge">3 LEFT</span>
+        </div>
+        <button class="btn-add-cart" onclick="openModal('SC-001')">Quick View</button>
+      </div>
+    </div>
+    <!-- Product 2 -->
+    <div class="product-card reveal" data-pid="SC-002">
+      <div class="product-img-wrap">
+        <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;">
+          <defs>
+            <radialGradient id="pg2" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#0a100a"/>
+              <stop offset="100%" stop-color="#040404"/>
+            </radialGradient>
+            <filter id="pf2"><feGaussianBlur stdDeviation="10"/></filter>
+          </defs>
+          <rect width="600" height="800" fill="url(#pg2)"/>
+          <ellipse cx="300" cy="420" rx="160" ry="200" fill="rgba(200,255,0,0.04)" filter="url(#pf2)"/>
+          <!-- Cargo pants flat lay -->
+          <!-- Waistband -->
+          <rect x="160" y="120" width="280" height="35" rx="4" fill="#191919"/>
+          <rect x="160" y="120" width="280" height="8" rx="4" fill="#222"/>
+          <!-- Belt loops -->
+          <rect x="195" y="116" width="12" height="20" rx="2" fill="#222"/>
+          <rect x="255" y="116" width="12" height="20" rx="2" fill="#222"/>
+          <rect x="333" y="116" width="12" height="20" rx="2" fill="#222"/>
+          <rect x="393" y="116" width="12" height="20" rx="2" fill="#222"/>
+          <!-- Left leg -->
+          <path d="M160 155 L160 640 Q160 670 180 675 L270 675 Q285 670 285 640 L295 155 Z" fill="#141414"/>
+          <!-- Right leg -->
+          <path d="M305 155 L315 640 Q315 670 330 675 L420 675 Q440 670 440 640 L440 155 Z" fill="#121212"/>
+          <!-- Center seam -->
+          <line x1="300" y1="155" x2="300" y2="450" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <!-- Left thigh cargo pocket -->
+          <rect x="170" y="280" width="90" height="110" rx="4" fill="#1c1c1c" stroke="#2a2a2a" stroke-width="1.5"/>
+          <line x1="170" y1="320" x2="260" y2="320" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+          <!-- Cargo pocket flap -->
+          <rect x="170" y="280" width="90" height="28" rx="4" fill="#222"/>
+          <rect x="207" y="270" width="16" height="14" rx="2" fill="#1a1a1a" stroke="#333" stroke-width="1"/>
+          <!-- Right thigh cargo pocket -->
+          <rect x="340" y="280" width="90" height="110" rx="4" fill="#191919" stroke="#282828" stroke-width="1.5"/>
+          <line x1="340" y1="320" x2="430" y2="320" stroke="rgba(200,255,0,0.2)" stroke-width="1"/>
+          <rect x="340" y="280" width="90" height="28" rx="4" fill="#212121"/>
+          <rect x="377" y="270" width="16" height="14" rx="2" fill="#1a1a1a" stroke="#333" stroke-width="1"/>
+          <!-- Knee articulation -->
+          <line x1="163" y1="450" x2="292" y2="450" stroke="rgba(255,255,255,0.04)" stroke-width="2"/>
+          <line x1="308" y1="450" x2="437" y2="450" stroke="rgba(255,255,255,0.04)" stroke-width="2"/>
+          <!-- Ankle zip detail -->
+          <line x1="165" y1="630" x2="278" y2="630" stroke="rgba(200,255,0,0.3)" stroke-width="1.5"/>
+          <line x1="322" y1="630" x2="435" y2="630" stroke="rgba(200,255,0,0.3)" stroke-width="1.5"/>
+          <!-- YKK zipper pulls -->
+          <circle cx="222" cy="630" r="4" fill="rgba(200,255,0,0.5)"/>
+          <circle cx="379" cy="630" r="4" fill="rgba(200,255,0,0.5)"/>
+          <!-- SC branding on left pocket -->
+          <text x="215" y="345" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="14" fill="rgba(200,255,0,0.5)" letter-spacing="2">SC</text>
+          <!-- Hang tag -->
+          <rect x="268" y="105" width="64" height="28" rx="3" fill="#1a1a1a" stroke="rgba(200,255,0,0.3)" stroke-width="1"/>
+          <text x="300" y="117" text-anchor="middle" font-family="'Space Mono', monospace" font-size="6" fill="rgba(200,255,0,0.7)" letter-spacing="2">ORBITAL</text>
+          <text x="300" y="128" text-anchor="middle" font-family="'Space Mono', monospace" font-size="5" fill="rgba(255,255,255,0.3)" letter-spacing="1">CARGO</text>
+          <text x="550" y="780" text-anchor="end" font-family="'Bebas Neue', sans-serif" font-size="14" fill="rgba(200,255,0,0.2)" letter-spacing="2">₹4,299</text>
+        </svg>
+      </div>
+      <div class="product-overlay"></div>
+      <div class="product-info">
+        <p class="product-tag">Signature</p>
+        <h3 class="product-name">ORBITAL<br>CARGO</h3>
+        <div class="product-price-row">
+          <span class="product-price">₹4,299</span>
+          <span class="stock-badge">7 LEFT</span>
+        </div>
+        <button class="btn-add-cart" onclick="openModal('SC-002')">Quick View</button>
+      </div>
+    </div>
+    <!-- Product 3 -->
+    <div class="product-card reveal" data-pid="SC-003">
+      <div class="product-img-wrap">
+        <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;">
+          <defs>
+            <radialGradient id="pg3" cx="50%" cy="35%" r="55%">
+              <stop offset="0%" stop-color="#100e04"/>
+              <stop offset="100%" stop-color="#050505"/>
+            </radialGradient>
+            <filter id="pf3"><feGaussianBlur stdDeviation="12"/></filter>
+          </defs>
+          <rect width="600" height="800" fill="url(#pg3)"/>
+          <ellipse cx="300" cy="360" rx="200" ry="220" fill="rgba(200,255,0,0.04)" filter="url(#pf3)"/>
+          <!-- Hoodie body -->
+          <path d="M130 230 Q130 185 175 170 L220 155 Q260 140 300 138 Q340 140 380 155 L425 170 Q470 185 470 230 L480 620 L120 620 Z" fill="#111"/>
+          <!-- Kangaroo pocket -->
+          <path d="M190 430 Q190 420 200 418 L400 418 Q410 420 410 430 L405 540 Q405 550 395 550 L205 550 Q195 550 195 540 Z" fill="#0e0e0e" stroke="#1e1e1e" stroke-width="1.5"/>
+          <!-- Pocket zip -->
+          <line x1="220" y1="418" x2="380" y2="418" stroke="rgba(200,255,0,0.35)" stroke-width="1.5"/>
+          <circle cx="302" cy="418" r="5" fill="rgba(200,255,0,0.5)"/>
+          <!-- Left sleeve -->
+          <path d="M175 170 Q115 195 95 275 L130 290 Q148 225 185 208 L205 195 Z" fill="#0e0e0e"/>
+          <!-- Right sleeve -->
+          <path d="M425 170 Q485 195 505 275 L470 290 Q452 225 415 208 L395 195 Z" fill="#0c0c0c"/>
+          <!-- Hood -->
+          <path d="M220 155 Q220 80 300 65 Q380 80 380 155 Q355 175 300 178 Q245 175 220 155Z" fill="#141414"/>
+          <!-- Hood ribbing/drawstring channel -->
+          <path d="M232 152 Q300 138 368 152" stroke="rgba(255,255,255,0.04)" stroke-width="2" fill="none"/>
+          <!-- Drawstrings -->
+          <line x1="272" y1="175" x2="258" y2="620" stroke="rgba(200,255,0,0.15)" stroke-width="1.5"/>
+          <line x1="328" y1="175" x2="342" y2="620" stroke="rgba(200,255,0,0.15)" stroke-width="1.5"/>
+          <!-- Drawstring tips -->
+          <rect x="251" y="615" width="14" height="20" rx="3" fill="rgba(200,255,0,0.4)"/>
+          <rect x="335" y="615" width="14" height="20" rx="3" fill="rgba(200,255,0,0.4)"/>
+          <!-- Back neck embroidery (visible from side) -->
+          <text x="300" y="210" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="11" fill="rgba(200,255,0,0.4)" letter-spacing="3">◆ SC ◆</text>
+          <!-- Ribbed cuffs -->
+          <rect x="95" y="280" width="35" height="30" rx="4" fill="#161616" stroke="#222" stroke-width="1"/>
+          <line x1="99" y1="288" x2="126" y2="288" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <line x1="99" y1="295" x2="126" y2="295" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <line x1="99" y1="302" x2="126" y2="302" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <rect x="470" y="280" width="35" height="30" rx="4" fill="#151515" stroke="#222" stroke-width="1"/>
+          <line x1="474" y1="288" x2="501" y2="288" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <line x1="474" y1="295" x2="501" y2="295" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <line x1="474" y1="302" x2="501" y2="302" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <!-- Bottom hem rib -->
+          <rect x="120" y="610" width="360" height="22" rx="4" fill="#161616" stroke="#1e1e1e" stroke-width="1"/>
+          <!-- Hang tag -->
+          <rect x="268" y="124" width="64" height="28" rx="3" fill="#1a1a1a" stroke="rgba(200,255,0,0.3)" stroke-width="1"/>
+          <text x="300" y="136" text-anchor="middle" font-family="'Space Mono', monospace" font-size="6" fill="rgba(200,255,0,0.7)" letter-spacing="2">VOID</text>
+          <text x="300" y="147" text-anchor="middle" font-family="'Space Mono', monospace" font-size="5" fill="rgba(255,255,255,0.3)" letter-spacing="1">HOODIE</text>
+          <text x="550" y="780" text-anchor="end" font-family="'Bebas Neue', sans-serif" font-size="14" fill="rgba(200,255,0,0.2)" letter-spacing="2">₹3,799</text>
+        </svg>
+      </div>
+      <div class="product-overlay"></div>
+      <div class="product-info">
+        <p class="product-tag">New</p>
+        <h3 class="product-name">VOID<br>HOODIE</h3>
+        <div class="product-price-row">
+          <span class="product-price">₹3,799</span>
+          <span class="stock-badge">5 LEFT</span>
+        </div>
+        <button class="btn-add-cart" onclick="openModal('SC-003')">Quick View</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<section id="story">
+  <div class="story-visual reveal">
+    <div class="story-accent-line"></div>
+    <svg viewBox="0 0 600 750" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;">
+      <defs>
+        <radialGradient id="sg1" cx="45%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#0d0d18"/>
+          <stop offset="100%" stop-color="#020202"/>
+        </radialGradient>
+        <radialGradient id="sg2" cx="45%" cy="25%" r="40%">
+          <stop offset="0%" stop-color="rgba(200,255,0,0.08)"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+        </radialGradient>
+        <filter id="sf1"><feGaussianBlur stdDeviation="15"/></filter>
+        <filter id="sf2"><feGaussianBlur stdDeviation="4"/></filter>
+      </defs>
+      <rect width="600" height="750" fill="url(#sg1)"/>
+      <rect width="600" height="750" fill="url(#sg2)"/>
+      <!-- Vertical light streak -->
+      <rect x="270" y="0" width="2" height="750" fill="rgba(200,255,0,0.03)"/>
+      <rect x="310" y="0" width="1" height="750" fill="rgba(200,255,0,0.02)"/>
+      <!-- Glow halo behind figure -->
+      <ellipse cx="300" cy="280" rx="130" ry="200" fill="rgba(200,255,0,0.06)" filter="url(#sf1)"/>
+      <!-- Figure — editorial lean pose against wall -->
+      <!-- Shadow on floor -->
+      <ellipse cx="295" cy="700" rx="80" ry="18" fill="rgba(0,0,0,0.7)" filter="url(#sf2)"/>
+      <!-- Legs - slim taper -->
+      <rect x="262" y="520" width="32" height="185" rx="8" fill="#0d0d0d"/>
+      <rect x="306" y="520" width="32" height="185" rx="8" fill="#0a0a0a"/>
+      <!-- Cargo detail on left leg -->
+      <rect x="254" y="560" width="24" height="36" rx="3" fill="#151515" stroke="#1e1e1e" stroke-width="1"/>
+      <!-- Hoodie body - big fit -->
+      <path d="M200 220 Q200 188 235 175 L265 162 Q282 155 300 154 Q318 155 335 162 L365 175 Q400 188 400 220 L408 525 L192 525 Z" fill="#0f0f0f"/>
+      <!-- Hood up on head -->
+      <path d="M235 175 Q225 100 300 82 Q375 100 365 175 Q348 195 300 198 Q252 195 235 175Z" fill="#141414"/>
+      <!-- Hood shadow inner -->
+      <ellipse cx="300" cy="160" rx="50" ry="60" fill="rgba(0,0,0,0.4)"/>
+      <!-- Face partially in shadow - edgy editorial -->
+      <ellipse cx="300" cy="148" rx="28" ry="34" fill="#b8906a"/>
+      <!-- Deep shadow over top half of face (hood) -->
+      <path d="M240 100 Q240 80 300 75 Q360 80 360 100 L355 150 Q330 140 300 140 Q270 140 245 150 Z" fill="rgba(0,0,0,0.75)"/>
+      <!-- Visible jaw/lower face -->
+      <ellipse cx="300" cy="168" rx="22" ry="18" fill="#b8906a"/>
+      <!-- Left sleeve - arm crossed -->
+      <path d="M200 220 Q155 235 140 290 L170 300 Q180 262 210 250 L218 240 Z" fill="#0d0d0d"/>
+      <!-- Right sleeve - arm crossed over body -->
+      <path d="M400 220 Q445 235 460 290 L430 300 Q420 262 390 250 L382 240 Z" fill="#0b0b0b"/>
+      <!-- Kangaroo pocket visible -->
+      <path d="M235 360 Q235 350 242 348 L358 348 Q365 350 365 360 L360 460 Q360 468 352 468 L248 468 Q240 468 240 460 Z" fill="#0c0c0c" stroke="#1a1a1a" stroke-width="1"/>
+      <line x1="255" y1="348" x2="345" y2="348" stroke="rgba(200,255,0,0.3)" stroke-width="1.5"/>
+      <!-- SC chest mark -->
+      <text x="300" y="310" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="28" fill="rgba(200,255,0,0.75)" letter-spacing="3">SC</text>
+      <!-- Drawstrings -->
+      <line x1="282" y1="196" x2="268" y2="525" stroke="rgba(200,255,0,0.12)" stroke-width="1.5"/>
+      <line x1="318" y1="196" x2="332" y2="525" stroke="rgba(200,255,0,0.12)" stroke-width="1.5"/>
+      <!-- Shoes -->
+      <path d="M257 700 Q238 706 228 704 Q220 702 222 695 L262 692 Z" fill="#161616"/>
+      <path d="M338 700 Q357 706 367 704 Q375 702 373 695 L333 692 Z" fill="#191919"/>
+      <line x1="228" y1="700" x2="260" y2="694" stroke="rgba(200,255,0,0.5)" stroke-width="1.5"/>
+      <line x1="373" y1="700" x2="341" y2="694" stroke="rgba(200,255,0,0.5)" stroke-width="1.5"/>
+      <!-- Background wall texture lines -->
+      <line x1="0" y1="0" x2="0" y2="750" stroke="rgba(255,255,255,0.015)" stroke-width="40"/>
+      <rect x="560" y="0" width="40" height="750" fill="rgba(200,255,0,0.01)"/>
+      <!-- Saturn Cheetah watermark bottom -->
+      <text x="300" y="738" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="11" fill="rgba(200,255,0,0.2)" letter-spacing="8">SATURN CHEETAH SS'25</text>
+    </svg>
+  </div>
+  <div class="story-text">
+    <p class="section-label reveal">Built Different</p>
+    <h2 class="story-title reveal">NOT MADE<br>FOR EVERYONE.</h2>
+    <p class="story-body reveal">Saturn Cheetah was built for the ones who don't follow. The ones who show up first, move fastest, and wear their ambition on the outside.</p>
+    <p class="story-body reveal"><strong>Every piece is a limited run.</strong> Once it's gone, it's gone. We don't restock. We don't compromise. We don't make anything twice.</p>
+    <p class="story-body reveal">From fabric sourcing to final stitch — every detail is obsessive, intentional, and unapologetically premium.</p>
+    <div class="story-stats reveal">
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Premium Fabric</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">48H</div>
+        <div class="stat-label">Drop Window</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Restocks Ever</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFESTYLE / LOOKBOOK -->
+<section id="lifestyle">
+  <div class="lifestyle-header">
+    <p class="section-label reveal">Lookbook</p>
+    <h2 class="section-title reveal">HOW IT MOVES</h2>
+  </div>
+  <div class="lifestyle-scroll" id="lifestyleScroll">
+    <div class="lifestyle-card">
+      <svg viewBox="0 0 380 507" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;">
+        <defs>
+          <radialGradient id="lc1g" cx="50%" cy="30%" r="60%"><stop offset="0%" stop-color="#111108"/><stop offset="100%" stop-color="#030303"/></radialGradient>
+          <filter id="lc1f"><feGaussianBlur stdDeviation="10"/></filter>
+        </defs>
+        <rect width="380" height="507" fill="url(#lc1g)"/>
+        <ellipse cx="190" cy="200" rx="120" ry="150" fill="rgba(200,255,0,0.06)" filter="url(#lc1f)"/>
+        <!-- Street pavement lines -->
+        <line x1="0" y1="430" x2="380" y2="430" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="0" y1="445" x2="380" y2="445" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+        <!-- Figure walking - side angle -->
+        <!-- Legs in motion -->
+        <path d="M172 320 Q165 380 155 430 Q150 445 160 446 L182 446 Q188 430 192 380 Z" fill="#0e0e0e"/>
+        <path d="M208 320 Q220 375 225 420 Q228 438 216 440 L198 440 Q196 415 200 375 Z" fill="#0c0c0c"/>
+        <!-- Cargo pocket on left leg -->
+        <rect x="148" y="350" width="22" height="30" rx="2" fill="#141414" stroke="#1e1e1e" stroke-width="1"/>
+        <!-- Torso oversized tee -->
+        <path d="M142 165 Q140 148 162 140 L190 132 Q190 132 190 132 L200 132 Q218 132 218 132 L245 140 Q268 148 268 165 L272 325 L138 325 Z" fill="#111"/>
+        <!-- SC graphic visible on chest -->
+        <text x="205" y="232" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="44" fill="rgba(200,255,0,0.75)" letter-spacing="2">SC</text>
+        <!-- Left sleeve extended/reaching -->
+        <path d="M142 165 Q100 180 88 240 L115 248 Q125 202 150 190 Z" fill="#0e0e0e"/>
+        <!-- Right sleeve -->
+        <path d="M268 165 Q300 180 312 235 L287 243 Q278 202 255 190 Z" fill="#0c0c0c"/>
+        <!-- Head -->
+        <ellipse cx="205" cy="108" rx="32" ry="38" fill="#c09060"/>
+        <!-- Cap -->
+        <path d="M175 90 Q205 72 235 90 L238 103 Q205 96 172 103 Z" fill="#0d0d0d"/>
+        <rect x="168" y="100" width="74" height="8" rx="3" fill="#111"/>
+        <!-- Cap brim -->
+        <path d="M168 108 Q140 110 136 107 L142 102 Q160 104 168 108Z" fill="#0a0a0a"/>
+        <!-- Shoes -->
+        <path d="M150 440 Q130 446 122 444 L124 436 L155 434 Z" fill="#111"/>
+        <path d="M200 436 Q220 440 228 438 L226 430 L200 430 Z" fill="#141414"/>
+        <line x1="122" y1="442" x2="152" y2="435" stroke="rgba(200,255,0,0.45)" stroke-width="1.5"/>
+        <line x1="228" y1="437" x2="200" y2="431" stroke="rgba(200,255,0,0.45)" stroke-width="1.5"/>
+        <!-- Background building silhouette -->
+        <rect x="300" y="150" width="60" height="280" fill="rgba(255,255,255,0.01)"/>
+        <rect x="320" y="160" width="8" height="12" fill="rgba(200,255,0,0.04)"/>
+        <rect x="340" y="160" width="8" height="12" fill="rgba(200,255,0,0.03)"/>
+        <rect x="320" y="185" width="8" height="12" fill="rgba(200,255,0,0.03)"/>
+        <rect x="340" y="185" width="8" height="12" fill="rgba(200,255,0,0.04)"/>
+        <text x="190" y="495" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="10" fill="rgba(200,255,0,0.2)" letter-spacing="5">PHANTOM TEE — STREET</text>
+      </svg>
+      <span class="lifestyle-card-label">Phantom Tee — Street</span>
+    </div>
+    <div class="lifestyle-card">
+      <svg viewBox="0 0 380 507" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;">
+        <defs>
+          <radialGradient id="lc2g" cx="40%" cy="25%" r="65%"><stop offset="0%" stop-color="#070e07"/><stop offset="100%" stop-color="#020202"/></radialGradient>
+          <filter id="lc2f"><feGaussianBlur stdDeviation="12"/></filter>
+        </defs>
+        <rect width="380" height="507" fill="url(#lc2g)"/>
+        <!-- Urban grid overlay -->
+        <line x1="95" y1="0" x2="95" y2="507" stroke="rgba(200,255,0,0.02)" stroke-width="1"/>
+        <line x1="285" y1="0" x2="285" y2="507" stroke="rgba(200,255,0,0.02)" stroke-width="1"/>
+        <ellipse cx="180" cy="220" rx="100" ry="150" fill="rgba(200,255,0,0.05)" filter="url(#lc2f)"/>
+        <!-- Staircase background -->
+        <path d="M0 380 L0 507 L380 507 L380 420 L300 420 L300 400 L220 400 L220 380 Z" fill="rgba(255,255,255,0.012)"/>
+        <!-- Figure on steps - cargo pants hero shot -->
+        <!-- Cargo pants LEGS -->
+        <path d="M148 290 Q140 360 134 445 Q132 460 148 462 L175 462 Q182 448 184 380 Z" fill="#0f0f0f"/>
+        <path d="M200 290 Q212 355 218 435 Q220 452 204 454 L178 454 Q176 432 178 365 Z" fill="#0d0d0d"/>
+        <!-- Cargo pockets prominent -->
+        <rect x="128" y="325" width="30" height="50" rx="3" fill="#161616" stroke="#242424" stroke-width="1.5"/>
+        <line x1="128" y1="348" x2="158" y2="348" stroke="rgba(200,255,0,0.25)" stroke-width="1"/>
+        <rect x="128" y="325" width="30" height="20" rx="3" fill="#1c1c1c"/>
+        <rect x="141" y="316" width="8" height="12" rx="2" fill="#181818" stroke="#2a2a2a" stroke-width="1"/>
+        <rect x="210" y="325" width="30" height="50" rx="3" fill="#141414" stroke="#222" stroke-width="1.5"/>
+        <line x1="210" y1="348" x2="240" y2="348" stroke="rgba(200,255,0,0.25)" stroke-width="1"/>
+        <rect x="210" y="325" width="30" height="20" rx="3" fill="#1a1a1a"/>
+        <!-- Torso - tight tee tucked -->
+        <path d="M128 150 Q128 132 150 124 L178 116 L190 113 L200 113 L212 116 L240 124 Q262 132 262 150 L268 295 L122 295 Z" fill="#0f0f0f"/>
+        <text x="195" y="205" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="22" fill="rgba(200,255,0,0.6)" letter-spacing="2">SC◆</text>
+        <!-- Left arm down -->
+        <path d="M128 150 Q94 165 82 215 L108 222 Q116 182 134 170 Z" fill="#0d0d0d"/>
+        <!-- Right arm raised / hand in pocket -->
+        <path d="M262 150 Q286 162 298 200 L274 208 Q265 175 248 165 Z" fill="#0b0b0b"/>
+        <!-- Right hand in cargo pocket -->
+        <ellipse cx="230" cy="350" rx="10" ry="12" fill="#b08858"/>
+        <!-- Head -->
+        <ellipse cx="195" cy="88" rx="30" ry="36" fill="#b89060"/>
+        <!-- Clean fade -->
+        <ellipse cx="195" cy="65" rx="28" ry="20" fill="#0d0d0d"/>
+        <rect x="167" y="62" width="56" height="16" rx="6" fill="#0d0d0d"/>
+        <!-- Shoes on steps -->
+        <path d="M132 457 Q112 464 104 461 L106 453 L136 450 Z" fill="#111"/>
+        <line x1="104" y1="460" x2="133" y2="451" stroke="rgba(200,255,0,0.4)" stroke-width="1.5"/>
+        <text x="190" y="495" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="10" fill="rgba(200,255,0,0.2)" letter-spacing="5">ORBITAL CARGO — URBAN</text>
+      </svg>
+      <span class="lifestyle-card-label">Orbital Cargo — Urban</span>
+    </div>
+    <div class="lifestyle-card">
+      <svg viewBox="0 0 380 507" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;">
+        <defs>
+          <radialGradient id="lc3g" cx="50%" cy="20%" r="70%"><stop offset="0%" stop-color="#08080f"/><stop offset="100%" stop-color="#010101"/></radialGradient>
+          <radialGradient id="lc3spot" cx="50%" cy="10%" r="40%"><stop offset="0%" stop-color="rgba(200,255,0,0.09)"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></radialGradient>
+          <filter id="lc3f"><feGaussianBlur stdDeviation="14"/></filter>
+        </defs>
+        <rect width="380" height="507" fill="url(#lc3g)"/>
+        <rect width="380" height="507" fill="url(#lc3spot)"/>
+        <!-- Night city ambient -->
+        <ellipse cx="190" cy="80" rx="80" ry="40" fill="rgba(200,255,0,0.06)" filter="url(#lc3f)"/>
+        <!-- Distant city lights -->
+        <rect x="20" y="380" width="3" height="8" fill="rgba(200,255,0,0.15)"/>
+        <rect x="35" y="370" width="3" height="18" fill="rgba(200,255,0,0.1)"/>
+        <rect x="50" y="375" width="2" height="12" fill="rgba(255,200,100,0.08)"/>
+        <rect x="310" y="368" width="3" height="20" fill="rgba(200,255,0,0.12)"/>
+        <rect x="325" y="378" width="2" height="10" fill="rgba(200,255,0,0.08)"/>
+        <rect x="345" y="365" width="4" height="24" fill="rgba(255,200,100,0.07)"/>
+        <!-- Figure - hoodie on, deep in night -->
+        <!-- Legs -->
+        <rect x="158" y="320" width="30" height="170" rx="7" fill="#0b0b0b"/>
+        <rect x="198" y="320" width="30" height="170" rx="7" fill="#090909"/>
+        <!-- Ankle zip glow detail -->
+        <line x1="160" y1="460" x2="186" y2="460" stroke="rgba(200,255,0,0.4)" stroke-width="1.5"/>
+        <line x1="200" y1="460" x2="226" y2="460" stroke="rgba(200,255,0,0.4)" stroke-width="1.5"/>
+        <!-- Hoodie body big -->
+        <path d="M115 168 Q115 140 148 128 L178 116 L190 110 L200 110 L212 116 L242 128 Q275 140 275 168 L282 325 L108 325 Z" fill="#0d0d0d"/>
+        <!-- Hood drawn up tight -->
+        <path d="M155 128 Q148 65 190 50 Q232 65 235 128 Q218 145 190 148 Q162 145 155 128Z" fill="#111"/>
+        <ellipse cx="190" cy="105" rx="28" ry="35" fill="rgba(0,0,0,0.55)"/>
+        <!-- Face barely visible -->
+        <ellipse cx="190" cy="120" rx="20" ry="18" fill="#a07840" opacity="0.7"/>
+        <!-- Eyes glint -->
+        <ellipse cx="183" cy="115" rx="3" ry="2.5" fill="#1a1a1a"/>
+        <ellipse cx="197" cy="115" rx="3" ry="2.5" fill="#1a1a1a"/>
+        <!-- Sleeves -->
+        <path d="M115 168 Q72 184 58 248 L90 256 Q100 205 126 192 Z" fill="#0b0b0b"/>
+        <path d="M275 168 Q318 184 332 248 L300 256 Q290 205 264 192 Z" fill="#090909"/>
+        <!-- Hands in pocket -->
+        <path d="M140 310 L148 380 Q150 390 158 388 L175 384 Q180 374 178 350 L175 310 Z" fill="#0d0d0d"/>
+        <path d="M240 310 L242 350 Q240 374 215 384 L202 388 Q210 390 212 380 L220 310 Z" fill="#0b0b0b"/>
+        <!-- Kangaroo pocket seam glowing slightly -->
+        <line x1="148" y1="248" x2="242" y2="248" stroke="rgba(200,255,0,0.2)" stroke-width="1.5"/>
+        <circle cx="195" cy="248" r="4" fill="rgba(200,255,0,0.35)"/>
+        <!-- SC back neck barely visible -->
+        <text x="190" y="142" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="9" fill="rgba(200,255,0,0.3)" letter-spacing="3">◆ SC ◆</text>
+        <!-- Drawstrings glowing -->
+        <line x1="178" y1="148" x2="165" y2="325" stroke="rgba(200,255,0,0.18)" stroke-width="1.5"/>
+        <line x1="202" y1="148" x2="215" y2="325" stroke="rgba(200,255,0,0.18)" stroke-width="1.5"/>
+        <!-- Drawstring tips lit up -->
+        <rect x="158" y="320" width="10" height="16" rx="3" fill="rgba(200,255,0,0.45)"/>
+        <rect x="218" y="320" width="10" height="16" rx="3" fill="rgba(200,255,0,0.45)"/>
+        <!-- Shoes night -->
+        <path d="M153 465 Q133 472 124 469 L126 460 L158 458 Z" fill="#0e0e0e"/>
+        <path d="M228 465 Q248 472 257 469 L255 460 L223 458 Z" fill="#111"/>
+        <line x1="124" y1="468" x2="155" y2="459" stroke="rgba(200,255,0,0.5)" stroke-width="1.5"/>
+        <line x1="257" y1="468" x2="226" y2="459" stroke="rgba(200,255,0,0.5)" stroke-width="1.5"/>
+        <text x="190" y="495" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="10" fill="rgba(200,255,0,0.2)" letter-spacing="5">VOID HOODIE — NIGHT</text>
+      </svg>
+      <span class="lifestyle-card-label">Void Hoodie — Night</span>
+    </div>
+    <div class="lifestyle-card">
+      <svg viewBox="0 0 380 507" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;">
+        <defs>
+          <radialGradient id="lc4g" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#111109"/><stop offset="100%" stop-color="#040404"/></radialGradient>
+          <filter id="lc4f"><feGaussianBlur stdDeviation="10"/></filter>
+        </defs>
+        <rect width="380" height="507" fill="url(#lc4g)"/>
+        <ellipse cx="190" cy="253" rx="140" ry="140" fill="rgba(200,255,0,0.05)" filter="url(#lc4f)"/>
+        <!-- Flat lay: tee + cargo + hoodie arranged -->
+        <!-- Subtle surface shadow -->
+        <ellipse cx="190" cy="470" rx="160" ry="20" fill="rgba(0,0,0,0.5)" filter="url(#lc4f)"/>
+        <!-- Tee flat lay - slightly angled -->
+        <g transform="rotate(-4, 190, 253)">
+          <path d="M70 130 Q70 108 96 100 L125 90 Q158 82 190 82 Q222 82 255 90 L284 100 Q310 108 310 130 L316 320 L64 320 Z" fill="#0f0f0f"/>
+          <path d="M70 130 Q32 143 20 200 L50 210 Q62 165 84 152 Z" fill="#0d0d0d"/>
+          <path d="M310 130 Q348 143 360 200 L330 210 Q318 165 296 152 Z" fill="#0b0b0b"/>
+          <path d="M140 82 Q190 70 240 82 Q228 104 190 107 Q152 104 140 82Z" fill="#161616"/>
+          <text x="190" y="218" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="52" fill="rgba(200,255,0,0.8)" letter-spacing="3">SC</text>
+          <text x="190" y="242" text-anchor="middle" font-family="'Space Mono', monospace" font-size="7" fill="rgba(200,255,0,0.4)" letter-spacing="5">SATURN CHEETAH</text>
+        </g>
+        <!-- Hang tag on tee -->
+        <rect x="174" y="64" width="44" height="26" rx="3" fill="#1a1a1a" stroke="rgba(200,255,0,0.4)" stroke-width="1"/>
+        <line x1="196" y1="52" x2="196" y2="64" stroke="rgba(200,255,0,0.3)" stroke-width="1"/>
+        <text x="196" y="76" text-anchor="middle" font-family="'Space Mono', monospace" font-size="5" fill="rgba(200,255,0,0.6)" letter-spacing="2">SS'25</text>
+        <text x="196" y="85" text-anchor="middle" font-family="'Space Mono', monospace" font-size="4" fill="rgba(255,255,255,0.25)" letter-spacing="1">LIMITED</text>
+        <!-- Small label strip below tee -->
+        <rect x="64" y="316" width="252" height="14" rx="2" fill="#161616" stroke="#1e1e1e" stroke-width="1"/>
+        <!-- SC logo stamp bottom right -->
+        <text x="340" y="490" text-anchor="end" font-family="'Bebas Neue', sans-serif" font-size="42" fill="rgba(200,255,0,0.06)" letter-spacing="2">SC</text>
+        <!-- Cheetah spot details ambient -->
+        <ellipse cx="40" cy="420" rx="14" ry="9" fill="rgba(200,255,0,0.05)" transform="rotate(-15 40 420)"/>
+        <ellipse cx="75" cy="455" rx="9" ry="6" fill="rgba(200,255,0,0.04)" transform="rotate(8 75 455)"/>
+        <ellipse cx="330" cy="410" rx="12" ry="8" fill="rgba(200,255,0,0.04)" transform="rotate(20 330 410)"/>
+        <ellipse cx="360" cy="450" rx="8" ry="5" fill="rgba(200,255,0,0.03)" transform="rotate(-5 360 450)"/>
+        <text x="190" y="495" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="10" fill="rgba(200,255,0,0.2)" letter-spacing="5">CORE COLLECTION</text>
+      </svg>
+      <span class="lifestyle-card-label">Core Collection</span>
+    </div>
+    <div class="lifestyle-card">
+      <svg viewBox="0 0 380 507" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;">
+        <defs>
+          <radialGradient id="lc5g" cx="55%" cy="30%" r="60%"><stop offset="0%" stop-color="#0e0e0a"/><stop offset="100%" stop-color="#020202"/></radialGradient>
+          <radialGradient id="lc5beam" cx="55%" cy="0%" r="60%"><stop offset="0%" stop-color="rgba(200,255,0,0.12)"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></radialGradient>
+          <filter id="lc5f"><feGaussianBlur stdDeviation="16"/></filter>
+          <filter id="lc5f2"><feGaussianBlur stdDeviation="4"/></filter>
+        </defs>
+        <rect width="380" height="507" fill="url(#lc5g)"/>
+        <rect width="380" height="507" fill="url(#lc5beam)"/>
+        <!-- Studio light beam from top -->
+        <path d="M140 0 L240 0 L310 507 L70 507 Z" fill="rgba(200,255,0,0.018)"/>
+        <ellipse cx="210" cy="240" rx="80" ry="180" fill="rgba(200,255,0,0.04)" filter="url(#lc5f)"/>
+        <!-- Figure - editorial pose, looking up -->
+        <!-- Legs wide stance -->
+        <path d="M172 320 Q158 395 148 475 Q144 490 160 491 L182 491 Q190 470 192 400 Z" fill="#0b0b0b"/>
+        <path d="M218 320 Q232 390 242 465 Q246 482 232 484 L210 484 Q206 460 208 390 Z" fill="#090909"/>
+        <!-- Hoodie body -->
+        <path d="M118 172 Q118 146 150 134 L180 122 L190 118 L200 118 L220 122 L250 134 Q282 146 282 172 L288 325 L102 325 Z" fill="#0e0e0e"/>
+        <!-- Hood half-down, dramatic -->
+        <path d="M158 130 Q152 80 190 62 Q228 80 232 130 Q216 152 190 155 Q164 152 158 130Z" fill="#131313"/>
+        <!-- Hood shadow on face  -->
+        <ellipse cx="190" cy="112" rx="30" ry="30" fill="rgba(0,0,0,0.35)"/>
+        <!-- Head/face looking up - lit from above -->
+        <ellipse cx="190" cy="105" rx="28" ry="34" fill="#c09060"/>
+        <!-- Top lit from editorial beam -->
+        <ellipse cx="190" cy="85" rx="22" ry="14" fill="rgba(200,255,0,0.08)" filter="url(#lc5f2)"/>
+        <!-- Hair -->
+        <ellipse cx="190" cy="78" rx="26" ry="18" fill="#111"/>
+        <rect x="164" y="75" width="52" height="14" rx="6" fill="#111"/>
+        <!-- Eyes - looking up -->
+        <ellipse cx="181" cy="108" rx="5" ry="3.5" fill="#1a1005"/>
+        <ellipse cx="199" cy="108" rx="5" ry="3.5" fill="#1a1005"/>
+        <!-- Light catch on eyes -->
+        <ellipse cx="183" cy="106" rx="1.5" ry="1" fill="rgba(200,255,0,0.5)"/>
+        <ellipse cx="201" cy="106" rx="1.5" ry="1" fill="rgba(200,255,0,0.5)"/>
+        <!-- Sleeves -->
+        <path d="M118 172 Q74 190 60 254 L92 260 Q102 212 130 198 Z" fill="#0c0c0c"/>
+        <path d="M282 172 Q326 190 340 254 L308 260 Q298 212 270 198 Z" fill="#0a0a0a"/>
+        <!-- Kangaroo pocket lit -->
+        <path d="M148 260 Q148 250 156 248 L234 248 Q242 250 242 260 L238 320 Q238 328 230 328 L160 328 Q152 328 152 320 Z" fill="#0b0b0b" stroke="rgba(200,255,0,0.15)" stroke-width="1"/>
+        <line x1="162" y1="248" x2="228" y2="248" stroke="rgba(200,255,0,0.35)" stroke-width="1.5"/>
+        <circle cx="195" cy="248" r="4" fill="rgba(200,255,0,0.45)"/>
+        <!-- Drawstrings lit from beam -->
+        <line x1="178" y1="155" x2="162" y2="325" stroke="rgba(200,255,0,0.22)" stroke-width="1.5"/>
+        <line x1="202" y1="155" x2="218" y2="325" stroke="rgba(200,255,0,0.22)" stroke-width="1.5"/>
+        <rect x="155" y="320" width="10" height="17" rx="3" fill="rgba(200,255,0,0.5)"/>
+        <rect x="215" y="320" width="10" height="17" rx="3" fill="rgba(200,255,0,0.5)"/>
+        <!-- Shoes editorial -->
+        <path d="M146 484 Q125 492 116 489 L118 480 L150 477 Z" fill="#101010"/>
+        <path d="M232 480 Q253 488 262 485 L260 476 L228 474 Z" fill="#131313"/>
+        <line x1="116" y1="488" x2="148" y2="478" stroke="rgba(200,255,0,0.5)" stroke-width="1.5"/>
+        <line x1="262" y1="484" x2="230" y2="475" stroke="rgba(200,255,0,0.5)" stroke-width="1.5"/>
+        <!-- Saturn decorative -->
+        <ellipse cx="50" cy="460" rx="45" ry="10" fill="none" stroke="rgba(200,255,0,0.06)" stroke-width="1.5"/>
+        <ellipse cx="50" cy="460" rx="20" ry="5" fill="rgba(200,255,0,0.03)"/>
+        <text x="190" y="495" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="10" fill="rgba(200,255,0,0.2)" letter-spacing="5">SS'25 — EDITORIAL</text>
+      </svg>
+      <span class="lifestyle-card-label">SS '25 — Editorial</span>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section id="proof">
+  <div class="proof-header">
+    <p class="section-label reveal">Verified Buyers</p>
+    <h2 class="section-title reveal">THEY KNOW<br>THE DIFFERENCE.</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">"Wore the Phantom Tee to an event and got 6 people asking where it's from. The weight of the fabric, the drop cut — nothing in this price bracket comes close."</p>
+      <div class="review-author">
+        <div class="review-avatar">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a1a,#333);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);color:var(--accent);font-size:1.1rem;">A</div>
+        </div>
+        <div>
+          <div class="review-name">Aryan M.</div>
+          <div class="review-handle">Mumbai · Verified</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">"Missed the first drop, set a reminder for the second. Worth every second of the wait. The Orbital Cargo fits like nothing else. Structured but not stiff."</p>
+      <div class="review-author">
+        <div class="review-avatar">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a1a,#333);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);color:var(--accent);font-size:1.1rem;">R</div>
+        </div>
+        <div>
+          <div class="review-name">Riya S.</div>
+          <div class="review-handle">Bangalore · Verified</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">"Finally a streetwear brand that doesn't look like a screen print job from a marketplace. This is legit craftsmanship. I own 4 pieces now."</p>
+      <div class="review-author">
+        <div class="review-avatar">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a1a,#333);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);color:var(--accent);font-size:1.1rem;">K</div>
+        </div>
+        <div>
+          <div class="review-name">Kartik D.</div>
+          <div class="review-handle">Delhi · Verified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section id="trust">
+  <div class="trust-grid">
+    <div class="trust-item reveal">
+      <span class="trust-icon">⚡</span>
+      <div class="trust-title">Express Delivery</div>
+      <p class="trust-desc">Dispatched within 24H. Delivered in 2–4 days across India.</p>
+    </div>
+    <div class="trust-item reveal">
+      <span class="trust-icon">↩</span>
+      <div class="trust-title">Easy Returns</div>
+      <p class="trust-desc">7-day no-questions return policy. Full refund, no hassle.</p>
+    </div>
+    <div class="trust-item reveal">
+      <span class="trust-icon">🔒</span>
+      <div class="trust-title">Secure Checkout</div>
+      <p class="trust-desc">256-bit encrypted. Pay via UPI, Cards, Wallets or COD.</p>
+    </div>
+    <div class="trust-item reveal">
+      <span class="trust-icon">◆</span>
+      <div class="trust-title">Authentic Only</div>
+      <p class="trust-desc">Every piece ships with a holographic authenticity tag.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="newsletter-bg-text">SC</div>
+  <div class="newsletter-content">
+    <p class="section-label newsletter-label reveal">Drop Access</p>
+    <h2 class="newsletter-title reveal">GET IN<br>BEFORE IT'S GONE.</h2>
+    <p class="newsletter-sub reveal">Drop notifications. Early access. No spam. Ever.</p>
+    <div class="newsletter-form reveal">
+      <input type="email" class="newsletter-input" placeholder="your@email.com">
+      <button class="newsletter-btn">Get Access</button>
+    </div>
+    <p class="newsletter-disclaimer reveal">Join 4,200+ on the drop list. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">SATURN<span>◆</span>CHEETAH</span>
+      <p class="footer-tagline">Premium streetwear for those who move different. Limited drops. Relentless quality.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">IG</a>
+        <a href="#" class="social-link">TW</a>
+        <a href="#" class="social-link">YT</a>
+        <a href="#" class="social-link">WA</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Tees</a></li>
+        <li><a href="#">Bottoms</a></li>
+        <li><a href="#">Hoodies</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Info</div>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Drop Calendar</a></li>
+        <li><a href="#">Sizing Guide</a></li>
+        <li><a href="#">Lookbook</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 <span>Saturn Cheetah</span>. All Rights Reserved. Built for the bold.</p>
+    <div class="payment-icons">
+      <span class="payment-icon">UPI</span>
+      <span class="payment-icon">VISA</span>
+      <span class="payment-icon">MC</span>
+      <span class="payment-icon">COD</span>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY CART BAR (MOBILE) -->
+<div class="sticky-cart-bar" id="stickyCart">
+  <div class="sticky-product-info">
+    <span class="sticky-product-name">Phantom Oversized Tee</span>
+    <span class="sticky-product-price">₹2,499 — Only 3 Left</span>
+  </div>
+  <button class="sticky-cart-btn" onclick="openModal('SC-001')">Add to Cart</button>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-image">
+      <div id="modalImg" style="width:100%;height:100%;"></div>
+    </div>
+    <div class="modal-content">
+      <p class="modal-tag" id="modalTag">Feature Drop</p>
+      <h2 class="modal-name" id="modalName">PHANTOM OVERSIZED TEE</h2>
+      <p class="modal-price" id="modalPrice">₹2,499</p>
+      <p class="modal-desc" id="modalDesc">Constructed from 300GSM heavyweight cotton. Oversized boxy silhouette. Signature Saturn Cheetah chest mark. Dropped shoulders, ribbed cuffs.</p>
+      <div class="stock-warning" id="modalStock">Only 3 units remaining</div>
+      <div class="size-label">Select Size</div>
+      <div class="size-grid">
+        <button class="size-btn" onclick="selectSize(this)">XS</button>
+        <button class="size-btn" onclick="selectSize(this)">S</button>
+        <button class="size-btn selected" onclick="selectSize(this)">M</button>
+        <button class="size-btn" onclick="selectSize(this)">L</button>
+        <button class="size-btn" onclick="selectSize(this)">XL</button>
+        <button class="size-btn" onclick="selectSize(this)">XXL</button>
+      </div>
+      <button class="modal-add-btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===========================
+// PRODUCT DATA
+// ===========================
+const products = {
+  'SC-001': {
+    tag: 'Feature Drop',
+    name: 'PHANTOM OVERSIZED TEE',
+    price: '₹2,499',
+    desc: 'Constructed from 300GSM heavyweight cotton. Oversized boxy silhouette. Signature Saturn Cheetah chest mark. Dropped shoulders, ribbed cuffs.',
+    stock: 'Only 3 units remaining',
+    ph: 'ph-1'
+  },
+  'SC-002': {
+    tag: 'Signature',
+    name: 'ORBITAL CARGO PANTS',
+    price: '₹4,299',
+    desc: 'Technical ripstop fabric. 6-pocket structured cargo. Adjustable ankle tabs. YKK zippers throughout. Relaxed taper fit.',
+    stock: 'Only 7 units remaining',
+    ph: 'ph-2'
+  },
+  'SC-003': {
+    tag: 'New',
+    name: 'VOID HOODIE',
+    price: '₹3,799',
+    desc: '420GSM French terry cotton blend. Kangaroo pocket with hidden zip. Embroidered Saturn logo back neck. Heavyweight structured hood.',
+    stock: 'Only 5 units remaining',
+    ph: 'ph-3'
+  }
+};
+
+const modalSVGs = {
+  'SC-001': `<svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;"><defs><radialGradient id="mg1" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#1c1c10"/><stop offset="100%" stop-color="#050505"/></radialGradient><filter id="mf1"><feGaussianBlur stdDeviation="8"/></filter></defs><rect width="600" height="800" fill="url(#mg1)"/><ellipse cx="300" cy="350" rx="180" ry="200" fill="rgba(200,255,0,0.05)" filter="url(#mf1)"/><path d="M150 180 Q150 150 190 140 L230 130 Q265 120 300 120 Q335 120 370 130 L410 140 Q450 150 450 180 L460 580 L140 580 Z" fill="#111"/><path d="M190 140 Q140 155 120 210 L150 225 Q165 185 195 175 L210 165 Z" fill="#0e0e0e"/><path d="M410 140 Q460 155 480 210 L450 225 Q435 185 405 175 L390 165 Z" fill="#0e0e0e"/><path d="M255 120 Q300 108 345 120 Q335 145 300 148 Q265 145 255 120Z" fill="#1a1a1a"/><text x="300" y="310" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="90" fill="rgba(200,255,0,0.9)" letter-spacing="4">SC</text><text x="300" y="340" text-anchor="middle" font-family="'Space Mono', monospace" font-size="9" fill="rgba(200,255,0,0.5)" letter-spacing="6">SATURN CHEETAH</text><line x1="140" y1="575" x2="460" y2="575" stroke="rgba(200,255,0,0.15)" stroke-width="1.5"/><rect x="268" y="555" width="64" height="36" rx="3" fill="#1a1a1a" stroke="rgba(200,255,0,0.3)" stroke-width="1"/><line x1="300" y1="540" x2="300" y2="555" stroke="rgba(200,255,0,0.3)" stroke-width="1"/><text x="300" y="568" text-anchor="middle" font-family="'Space Mono', monospace" font-size="6" fill="rgba(200,255,0,0.7)" letter-spacing="2">SS'25</text><text x="300" y="581" text-anchor="middle" font-family="'Space Mono', monospace" font-size="5" fill="rgba(255,255,255,0.3)" letter-spacing="1">LIMITED</text></svg>`,
+  'SC-002': `<svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;"><defs><radialGradient id="mg2" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#0a100a"/><stop offset="100%" stop-color="#040404"/></radialGradient><filter id="mf2"><feGaussianBlur stdDeviation="10"/></filter></defs><rect width="600" height="800" fill="url(#mg2)"/><ellipse cx="300" cy="420" rx="160" ry="200" fill="rgba(200,255,0,0.04)" filter="url(#mf2)"/><rect x="160" y="120" width="280" height="35" rx="4" fill="#191919"/><rect x="160" y="120" width="280" height="8" rx="4" fill="#222"/><rect x="195" y="116" width="12" height="20" rx="2" fill="#222"/><rect x="255" y="116" width="12" height="20" rx="2" fill="#222"/><rect x="333" y="116" width="12" height="20" rx="2" fill="#222"/><rect x="393" y="116" width="12" height="20" rx="2" fill="#222"/><path d="M160 155 L160 640 Q160 670 180 675 L270 675 Q285 670 285 640 L295 155 Z" fill="#141414"/><path d="M305 155 L315 640 Q315 670 330 675 L420 675 Q440 670 440 640 L440 155 Z" fill="#121212"/><rect x="170" y="280" width="90" height="110" rx="4" fill="#1c1c1c" stroke="#2a2a2a" stroke-width="1.5"/><line x1="170" y1="320" x2="260" y2="320" stroke="rgba(200,255,0,0.2)" stroke-width="1"/><rect x="170" y="280" width="90" height="28" rx="4" fill="#222"/><rect x="207" y="270" width="16" height="14" rx="2" fill="#1a1a1a" stroke="#333" stroke-width="1"/><rect x="340" y="280" width="90" height="110" rx="4" fill="#191919" stroke="#282828" stroke-width="1.5"/><line x1="340" y1="320" x2="430" y2="320" stroke="rgba(200,255,0,0.2)" stroke-width="1"/><rect x="340" y="280" width="90" height="28" rx="4" fill="#212121"/><line x1="165" y1="630" x2="278" y2="630" stroke="rgba(200,255,0,0.3)" stroke-width="1.5"/><line x1="322" y1="630" x2="435" y2="630" stroke="rgba(200,255,0,0.3)" stroke-width="1.5"/><circle cx="222" cy="630" r="4" fill="rgba(200,255,0,0.5)"/><circle cx="379" cy="630" r="4" fill="rgba(200,255,0,0.5)"/><text x="215" y="345" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="14" fill="rgba(200,255,0,0.5)" letter-spacing="2">SC</text><text x="550" y="780" text-anchor="end" font-family="'Bebas Neue', sans-serif" font-size="14" fill="rgba(200,255,0,0.2)" letter-spacing="2">₹4,299</text></svg>`,
+  'SC-003': `<svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;"><defs><radialGradient id="mg3" cx="50%" cy="35%" r="55%"><stop offset="0%" stop-color="#100e04"/><stop offset="100%" stop-color="#050505"/></radialGradient><filter id="mf3"><feGaussianBlur stdDeviation="12"/></filter></defs><rect width="600" height="800" fill="url(#mg3)"/><ellipse cx="300" cy="360" rx="200" ry="220" fill="rgba(200,255,0,0.04)" filter="url(#mf3)"/><path d="M130 230 Q130 185 175 170 L220 155 Q260 140 300 138 Q340 140 380 155 L425 170 Q470 185 470 230 L480 620 L120 620 Z" fill="#111"/><path d="M190 430 Q190 420 200 418 L400 418 Q410 420 410 430 L405 540 Q405 550 395 550 L205 550 Q195 550 195 540 Z" fill="#0e0e0e" stroke="#1e1e1e" stroke-width="1.5"/><line x1="220" y1="418" x2="380" y2="418" stroke="rgba(200,255,0,0.35)" stroke-width="1.5"/><circle cx="302" cy="418" r="5" fill="rgba(200,255,0,0.5)"/><path d="M175 170 Q115 195 95 275 L130 290 Q148 225 185 208 L205 195 Z" fill="#0e0e0e"/><path d="M425 170 Q485 195 505 275 L470 290 Q452 225 415 208 L395 195 Z" fill="#0c0c0c"/><path d="M220 155 Q220 80 300 65 Q380 80 380 155 Q355 175 300 178 Q245 175 220 155Z" fill="#141414"/><line x1="272" y1="175" x2="258" y2="620" stroke="rgba(200,255,0,0.15)" stroke-width="1.5"/><line x1="328" y1="175" x2="342" y2="620" stroke="rgba(200,255,0,0.15)" stroke-width="1.5"/><rect x="251" y="615" width="14" height="20" rx="3" fill="rgba(200,255,0,0.4)"/><rect x="335" y="615" width="14" height="20" rx="3" fill="rgba(200,255,0,0.4)"/><text x="300" y="210" text-anchor="middle" font-family="'Bebas Neue', sans-serif" font-size="11" fill="rgba(200,255,0,0.4)" letter-spacing="3">◆ SC ◆</text><rect x="95" y="280" width="35" height="30" rx="4" fill="#161616" stroke="#222" stroke-width="1"/><rect x="470" y="280" width="35" height="30" rx="4" fill="#151515" stroke="#222" stroke-width="1"/><rect x="120" y="610" width="360" height="22" rx="4" fill="#161616" stroke="#1e1e1e" stroke-width="1"/><text x="550" y="780" text-anchor="end" font-family="'Bebas Neue', sans-serif" font-size="14" fill="rgba(200,255,0,0.2)" letter-spacing="2">₹3,799</text></svg>`
+};
+
+let cartCount = 0;
+// ===========================
+gsap.registerPlugin(ScrollTrigger);
+
+// Hero entrance
+const tl = gsap.timeline({ delay: 0.3 });
+tl.to('.hero-eyebrow', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+  .to('.hero-headline', { opacity: 1, duration: 1, ease: 'power3.out' }, '-=0.4')
+  .to('.hero-sub', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.5')
+  .to('.hero-actions', { opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+  .to('#scrollIndicator', { opacity: 1, duration: 0.6, ease: 'power3.out' }, '-=0.2');
+
+// Scroll reveal for .reveal elements
+gsap.utils.toArray('.reveal').forEach(el => {
+  gsap.to(el, {
+    scrollTrigger: {
+      trigger: el,
+      start: 'top 88%',
+      toggleActions: 'play none none none'
+    },
+    opacity: 1,
+    y: 0,
+    duration: 0.9,
+    ease: 'power3.out'
+  });
+});
+
+// ===========================
+// NAV SCROLL
+// ===========================
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===========================
+// CUSTOM CURSOR
+// ===========================
+const cursor = document.getElementById('cursor');
+
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+document.querySelectorAll('a, button, .product-card, .lifestyle-card').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+});
+
+// ===========================
+// COUNTDOWN TIMER
+// ===========================
+function updateCountdown() {
+  const el = document.getElementById('countdown');
+  if (!el) return;
+  const parts = el.textContent.split(':').map(Number);
+  let [h, m, s] = parts;
+  s--;
+  if (s < 0) { s = 59; m--; }
+  if (m < 0) { m = 59; h--; }
+  if (h < 0) { h = 23; m = 59; s = 59; }
+  el.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+setInterval(updateCountdown, 1000);
+
+// ===========================
+// MODAL
+// ===========================
+function openModal(pid) {
+  const p = products[pid] || products['SC-001'];
+  document.getElementById('modalTag').textContent = p.tag;
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalPrice').textContent = p.price;
+  document.getElementById('modalDesc').textContent = p.desc;
+  document.getElementById('modalStock').textContent = p.stock;
+  const imgContainer = document.getElementById('modalImg');
+  imgContainer.innerHTML = modalSVGs[pid] || modalSVGs['SC-001'];
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function selectSize(btn) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function addToCart() {
+  cartCount++;
+  document.querySelector('.cart-count').textContent = cartCount;
+  const btn = document.querySelector('.modal-add-btn');
+  btn.textContent = '✓ Added to Cart';
+  btn.style.background = '#1aff6e';
+  setTimeout(() => {
+    btn.textContent = 'Add to Cart';
+    btn.style.background = '';
+    closeModalDirect();
+  }, 1400);
+}
+
+// ===========================
+// STICKY CART (MOBILE)
+// ===========================
+const stickyCart = document.getElementById('stickyCart');
+let lastScrollY = 0;
+window.addEventListener('scroll', () => {
+  if (window.innerWidth <= 768) {
+    const scrollY = window.scrollY;
+    if (scrollY > 600) {
+      stickyCart.classList.add('visible');
+    } else {
+      stickyCart.classList.remove('visible');
+    }
+    lastScrollY = scrollY;
+  }
+});
+
+// ===========================
+// LIFESTYLE DRAG SCROLL
+// ===========================
+const ls = document.getElementById('lifestyleScroll');
+if (ls) {
+  let isDown = false, startX, scrollLeft;
+  ls.addEventListener('mousedown', e => {
+    isDown = true;
+    startX = e.pageX - ls.offsetLeft;
+    scrollLeft = ls.scrollLeft;
+    ls.style.cursor = 'grabbing';
+  });
+  ls.addEventListener('mouseleave', () => { isDown = false; ls.style.cursor = 'grab'; });
+  ls.addEventListener('mouseup', () => { isDown = false; ls.style.cursor = 'grab'; });
+  ls.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - ls.offsetLeft;
+    const walk = (x - startX) * 2;
+    ls.scrollLeft = scrollLeft - walk;
+  });
+}
+
+// ===========================
+// NEWSLETTER
+// ===========================
+document.querySelector('.newsletter-btn').addEventListener('click', () => {
+  const input = document.querySelector('.newsletter-input');
+  if (input.value && input.value.includes('@')) {
+    const btn = document.querySelector('.newsletter-btn');
+    btn.textContent = 'You\'re In ✓';
+    btn.style.background = '#1aff6e';
+    input.value = '';
+    setTimeout(() => {
+      btn.textContent = 'Get Access';
+      btn.style.background = '';
+    }, 3000);
+  } else {
+    input.style.borderColor = '#ff4444';
+    setTimeout(() => { input.style.borderColor = ''; }, 1500);
+  }
+});
+
+// ===========================
+// ESCAPE KEY MODAL CLOSE
+// ===========================
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModalDirect();
+});
+</script>
+</body>
+</html>
